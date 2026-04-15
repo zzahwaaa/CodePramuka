@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kas - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase v9 SDK -->
+    <script type="module" src="kas.js"></script>
+</head>
+<body class="kas-page">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat data kas...</p>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainContent" class="kas-container" style="display: none;">
+        <!-- Header -->
+        <header class="kas-header">
+            <div class="header-content">
+                <div class="page-info">
+                    <button id="backBtn" class="back-btn" title="Kembali">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1><i class="fas fa-coins"></i> Kas Pramuka</h1>
+                        <p id="lastUpdate">Diperbarui: Loading...</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <span id="userRole" class="user-badge">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Panel (untuk admin saja) -->
+        <div id="adminPanel" class="admin-panel" style="display: none;">
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="summary-card pemasukan">
+                    <div class="card-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-label">Total Kas</span>
+                        <span class="card-value" id="totalKas">Rp 0</span>
+                    </div>
+                </div>
+                <div class="summary-card pengeluaran">
+                    <div class="card-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-label">Bulan Ini</span>
+                        <span class="card-value" id="kasBulanIni">Rp 0</span>
+                    </div>
+                </div>
+                <div class="summary-card saldo">
+                    <div class="card-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-label">Saldo Bersih</span>
+                        <span class="card-value" id="saldoBersih">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Tambah Transaksi -->
+            <div class="transaksi-form-section">
+                <h2>Tambah Transaksi Kas</h2>
+                <form id="transaksiForm" class="transaksi-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="anggotaSelect">Anggota:</label>
+                            <select id="anggotaSelect" required>
+                                <option value="">Pilih Anggota</option>
+                                <!-- Options akan di-populate oleh JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipeTransaksi">Tipe:</label>
+                            <select id="tipeTransaksi" required>
+                                <option value="">Pilih Tipe</option>
+                                <option value="pemasukan">Pemasukan</option>
+                                <option value="pengeluaran">Pengeluaran</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jumlahTransaksi">Jumlah (Rp):</label>
+                            <input type="number" id="jumlahTransaksi" min="0" step="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalTransaksi">Tanggal:</label>
+                            <input type="date" id="tanggalTransaksi" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="keteranganTransaksi">Keterangan (Opsional):</label>
+                        <input type="text" id="keteranganTransaksi" placeholder="Misal: Iuran mingguan, kas kegiatan, dll">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Tambah Transaksi
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Daftar Transaksi -->
+            <div class="transaksi-list-section">
+                <div class="list-header">
+                    <h2>Daftar Transaksi</h2>
+                    <div class="list-controls">
+                        <select id="filterBulan" class="filter-select">
+                            <option value="all">Semua Bulan</option>
+                            <!-- Options akan di-populate oleh JavaScript -->
+                        </select>
+                        <select id="filterTipe" class="filter-select">
+                            <option value="all">Semua Tipe</option>
+                            <option value="pemasukan">Pemasukan</option>
+                            <option value="pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="transaksi-table-container">
+                    <table id="transaksiTable" class="transaksi-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Anggota</th>
+                                <th>Tipe</th>
+                                <th>Jumlah</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaksiTableBody">
+                            <!-- Data transaksi akan di-populate oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anggota Panel (untuk anggota saja) -->
+        <div id="anggotaPanel" class="anggota-panel" style="display: none;">
+            <!-- Status Kas Personal -->
+            <div class="personal-kas-status">
+                <h2>Status Kas Saya</h2>
+                <div class="kas-overview">
+                    <div class="kas-stat-card">
+                        <div class="stat-icon pemasukan">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Kontribusi</span>
+                            <span class="stat-value" id="myTotalKontribusi">Rp 0</span>
+                        </div>
+                    </div>
+                    <div class="kas-stat-card">
+                        <div class="stat-icon bulan-ini">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Bulan Ini</span>
+                            <span class="stat-value" id="myKasBulanIni">Rp 0</span>
+                        </div>
+                    </div>
+                    <div class="kas-stat-card">
+                        <div class="stat-icon status">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Status</span>
+                            <span class="stat-value" id="myStatusKas">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Periode -->
+            <div class="period-filter">
+                <label for="periodSelect">Tampilkan Periode:</label>
+                <select id="periodSelect" class="period-select">
+                    <option value="30">30 Hari Terakhir</option>
+                    <option value="60">2 Bulan Terakhir</option>
+                    <option value="90">3 Bulan Terakhir</option>
+                    <option value="all">Semua Riwayat</option>
+                </select>
+            </div>
+
+            <!-- Riwayat Kas Personal -->
+            <div class="personal-history">
+                <h3>Riwayat Kas Saya</h3>
+                <div id="personalKasList" class="personal-kas-list">
+                    <!-- Riwayat kas personal akan di-populate oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <!-- Loading Modal untuk Submit -->
+    <div id="submitModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="spinner"></div>
+                <p>Menyimpan transaksi kas...</p>
+            </div>
+        </div>
+    </div>
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus transaksi ini?</p>
+                <div class="modal-actions">
+                    <button id="confirmDeleteBtn" class="btn-danger">Ya, Hapus</button>
+                    <button id="cancelDeleteBtn" class="btn-secondary">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

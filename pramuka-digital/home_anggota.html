@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Anggota - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="home_anggota.js"></script>
+</head>
+<body class="home-page">
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat dashboard anggota...</p>
+    </div>
+    <div id="mainContent" class="home-container" style="display: none;">
+        <header class="home-header anggota-header">
+            <div class="header-content">
+                <div class="user-info">
+                    <h1>Pramuka Digital</h1>
+                    <p id="welcomeMessage">Selamat datang, Anggota!</p>
+                    <span id="userRole" class="user-badge role-anggota">Anggota</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn" title="Keluar">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+        <main class="menu-section">
+            <h2>Menu Anggota</h2>
+            <div class="anggota-menu-grid" id="anggotaMenuGrid">
+                <div class="anggota-menu-card" 
+                data-page="pendaftaran"
+                onclick="window.location.href='pendaftaran.html'">
+                    <div class="anggota-menu-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Pendaftaran</h3>
+                    <div class="card-status">
+                        <small><i class="fas fa-info-circle"></i> Info Status</small>
+                    </div>
+                </div>
+
+                <div class="anggota-menu-card" 
+                data-page="absensi"
+                onclick="window.location.href='absensi.html'">
+                    <div class="anggota-menu-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Absensi</h3>
+                    <div class="card-status">
+                        <small><i class="fas fa-history"></i> Riwayat</small>
+                    </div>
+                </div>
+
+                <div class="anggota-menu-card" 
+                data-page="kas"
+                onclick="window.location.href='kas.html'">
+                    <div class="anggota-menu-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Kas</h3>
+                    <div class="card-status">
+                        <small><i class="fas fa-receipt"></i> Status Bayar</small>
+                    </div>
+                </div>
+
+                <div class="anggota-menu-card"
+                data-page="kalender"
+                onclick="window.location.href='kalender.html'">
+                    <div class="anggota-menu-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Kalender Kegiatan</h3>
+                    <div class="card-status">
+                        <small><i class="fas fa-calendar-day"></i> Jadwal</small>
+                    </div>
+                </div>
+
+                <div class="anggota-menu-card"
+                data-page="dokumentasi"
+                onclick="window.location.href='dokumentasi.html'">
+                    <div class="anggota-menu-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Dokumentasi</h3>
+                    <div class="card-status">
+                        <small><i class="fas fa-photo-video"></i> Galeri</small>
+                    </div>
+                </div>
+
+                <div class="anggota-menu-card" data-page="reward"
+                onclick="window.location.href='reward.html'">
+                    <div class="anggota-menu-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Reward</h3>
+                    <div class="card-status">
+                        <small><i class="fas fa-star"></i> Prestasi</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="home-footer">
+            <p>&copy; 2025 Pramuka Digital</p>
+        </footer>
+    </div>
+    <div id="alertContainer" class="alert-container"></div>
+</body>
+</html>

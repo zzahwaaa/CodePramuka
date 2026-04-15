@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="absensi.js"></script>
+</head>
+<body class="absensi-page">
+<div id="loadingScreen" class="loading-screen">
+    <div class="spinner"></div>
+    <p>Memuat data absensi...</p>
+</div>
+<div id="mainContent" class="absensi-container" style="display: none;">
+    <header class="absensi-header">
+        <div class="header-content">
+            <div class="page-info">
+                <button id="backBtn" class="back-btn" title="Kembali">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="page-title">
+                    <h1><i class="fas fa-clipboard-check"></i> Absensi Kehadiran</h1>
+                    <p id="currentDate">Loading...</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole" class="user-badge">Loading...</span>
+            </div>
+        </div>
+    </header>
+    <div id="anggotaPanel" class="anggota-panel" style="display: none;">
+        <div class="absensi-form-section">
+            <div class="panel-header">
+                <h2><i class="fas fa-user-check"></i> Absensi Hari Ini</h2>
+                <p class="subtitle">Silakan isi kehadiran Anda untuk hari ini</p>
+            </div>
+
+            <div class="form-card">
+                <div class="form-group">
+                    <label for="tanggalAbsen">
+                        <i class="fas fa-calendar"></i> Tanggal Absensi
+                    </label>
+                    <input type="date" id="tanggalAbsen" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-clipboard-list"></i> Status Kehadiran <span class="required">*</span>
+                    </label>
+                    <div class="status-options">
+                        <label class="status-option hadir">
+                            <input type="radio" name="statusAbsen" value="hadir" required>
+                            <span class="option-content">
+                                <i class="fas fa-check-circle"></i>
+                                <strong>Hadir</strong>
+                                <small>Saya hadir hari ini</small>
+                            </span>
+                        </label>
+                        <label class="status-option izin">
+                            <input type="radio" name="statusAbsen" value="izin" required>
+                            <span class="option-content">
+                                <i class="fas fa-file-alt"></i>
+                                <strong>Izin</strong>
+                                <small>Tidak hadir dengan izin</small>
+                            </span>
+                        </label>
+                        <label class="status-option sakit">
+                            <input type="radio" name="statusAbsen" value="sakit" required>
+                            <span class="option-content">
+                                <i class="fas fa-notes-medical"></i>
+                                <strong>Sakit</strong>
+                                <small>Tidak hadir karena sakit</small>
+                            </span>
+                        </label>
+                        <label class="status-option alpha">
+                            <input type="radio" name="statusAbsen" value="alpha" required>
+                            <span class="option-content">
+                                <i class="fas fa-times-circle"></i>
+                                <strong>Alpha</strong>
+                                <small>Tidak hadir tanpa keterangan</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="keteranganGroup" style="display: none;">
+                    <label for="keteranganAbsen">
+                        <i class="fas fa-comment-alt"></i> Keterangan <span class="required">*</span>
+                    </label>
+                    <textarea 
+                        id="keteranganAbsen" 
+                        class="form-textarea" 
+                        rows="4" 
+                        placeholder="Mohon jelaskan alasan Anda (minimal 10 karakter)"></textarea>
+                    <small class="input-hint">Wajib diisi untuk status Izin dan Sakit</small>
+                </div>
+                <div class="form-group" id="lampiranGroup" style="display: none;">
+                    <label for="lampiranFile">
+                        <i class="fas fa-paperclip"></i> Lampiran (Opsional)
+                    </label>
+                    <input type="file" id="lampiranFile" class="form-input" accept="image/*,.pdf">
+                    <small class="input-hint">Upload surat izin/keterangan dokter (Max 2MB)</small>
+                    <div id="previewLampiran" class="preview-lampiran"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="submitAbsenBtn" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Kirim Absensi
+                    </button>
+                </div>
+            </div>
+            <div id="todayStatusSection" class="today-status-section" style="display: none;">
+                <div class="status-card">
+                    <div class="status-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="status-info">
+                        <h3>Status Absensi Anda Hari Ini</h3>
+                        <div id="todayStatusContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="riwayat-section">
+            <div class="panel-header">
+                <h2><i class="fas fa-history"></i> Riwayat Absensi Saya</h2>                
+                <div class="stats-overview">
+                    <div class="stat-item stat-hadir">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="totalHadir">0</span>
+                            <span class="stat-label">Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-item stat-izin">
+                        <i class="fas fa-file-alt"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="totalIzin">0</span>
+                            <span class="stat-label">Izin</span>
+                        </div>
+                    </div>
+                    <div class="stat-item stat-sakit">
+                        <i class="fas fa-notes-medical"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="totalSakit">0</span>
+                            <span class="stat-label">Sakit</span>
+                        </div>
+                    </div>
+                    <div class="stat-item stat-alpha">
+                        <i class="fas fa-times-circle"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="totalAlpha">0</span>
+                            <span class="stat-label">Alpha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-section">
+                <label for="periodFilter">
+                    <i class="fas fa-filter"></i> Filter Periode:
+                </label>
+                <select id="periodFilter" class="period-select">
+                    <option value="7">7 Hari Terakhir</option>
+                    <option value="30" selected>30 Hari Terakhir</option>
+                    <option value="60">2 Bulan Terakhir</option>
+                    <option value="90">3 Bulan Terakhir</option>
+                    <option value="all">Semua Riwayat</option>
+                </select>
+            </div>
+            <div id="riwayatAbsensi" class="riwayat-absensi"></div>
+        </div>
+    </div>
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        
+        <div class="panel-header">
+            <h2><i class="fas fa-users"></i>Absensi Kehadiran</h2>
+        </div>
+        <div class="admin-filter-section">
+            <div class="filter-group">
+                <label for="filterTanggal">
+                    <i class="fas fa-calendar"></i> Tanggal:
+                </label>
+                <input type="date" id="filterTanggal" class="filter-input">
+            </div>
+            <div class="filter-group">
+                <label for="filterStatus">
+                    <i class="fas fa-filter"></i> Status:
+                </label>
+                <select id="filterStatus" class="filter-select">
+                    <option value="all">Semua Status</option>
+                    <option value="hadir">Hadir</option>
+                    <option value="izin">Izin</option>
+                    <option value="sakit">Sakit</option>
+                    <option value="alpha">Alpha</option>
+                    <option value="belum">Belum Absen</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="searchAnggota">
+                    <i class="fas fa-search"></i> Cari Anggota:
+                </label>
+                <input type="text" id="searchAnggota" class="filter-input" placeholder="Nama anggota...">
+            </div>
+            <button id="applyFilterBtn" class="btn-secondary">
+                <i class="fas fa-check"></i> Terapkan Filter
+            </button>
+        </div>
+        <div class="summary-cards">
+            <div class="summary-card card-hadir">
+                <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="card-content">
+                    <h3 id="summaryHadir">0</h3>
+                    <p>Hadir</p>
+                </div>
+            </div>
+            <div class="summary-card card-izin">
+                <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="card-content">
+                    <h3 id="summaryIzin">0</h3>
+                    <p>Izin</p>
+                </div>
+            </div>
+            <div class="summary-card card-sakit">
+                <div class="card-icon"><i class="fas fa-notes-medical"></i></div>
+                <div class="card-content">
+                    <h3 id="summarySakit">0</h3>
+                    <p>Sakit</p>
+                </div>
+            </div>
+            <div class="summary-card card-alpha">
+                <div class="card-icon"><i class="fas fa-times-circle"></i></div>
+                <div class="card-content">
+                    <h3 id="summaryAlpha">0</h3>
+                    <p>Alpha</p>
+                </div>
+            </div>
+            <div class="summary-card card-belum">
+                <div class="card-icon"><i class="fas fa-question-circle"></i></div>
+                <div class="card-content">
+                    <h3 id="summaryBelum">0</h3>
+                    <p>Belum Absen</p>
+                </div>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Anggota</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Keterangan</th>
+                        <th>Lampiran</th>
+                        <th>Waktu Absen</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                    <tr>
+                        <td colspan="7" class="text-center">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div id="alertContainer" class="alert-container"></div>
+<div id="loadingModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-body">
+            <div class="spinner"></div>
+            <p id="loadingText">Memproses...</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

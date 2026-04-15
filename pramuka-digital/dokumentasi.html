@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="dokumentasi.js"></script>
+</head>
+<body class="dokumentasi-page">
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat dokumentasi...</p>
+    </div>
+    <div id="mainContent" class="dokumentasi-container" style="display: none;">
+        <header class="dokumentasi-header">
+            <div class="header-content">
+                <div class="page-info">
+                    <button id="backBtn" class="back-btn" title="Kembali">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1><i class="fas fa-images"></i> Dokumentasi</h1>
+                        <p id="totalDokumentasi">Loading...</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <span id="userRole" class="user-badge">Loading...</span>
+                </div>
+            </div>
+        </header>
+        <div id="adminPanel" class="admin-panel" style="display: none;">
+            <div class="dokumentasi-form-section">
+                <h2>Tambah Dokumentasi Baru</h2>
+                <form id="dokumentasiForm" class="dokumentasi-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="judulDokumentasi">Judul Dokumentasi: <span class="required">*</span></label>
+                            <input type="text" id="judulDokumentasi" placeholder="Masukkan judul dokumentasi" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalDokumentasi">Tanggal: <span class="required">*</span></label>
+                            <input type="date" id="tanggalDokumentasi" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="deskripsiDokumentasi">Deskripsi: <span class="required">*</span></label>
+                        <textarea id="deskripsiDokumentasi" placeholder="Masukkan deskripsi dokumentasi..." required maxlength="300" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="linkDokumentasi">Link Dokumentasi: <span class="required">*</span></label>
+                        <input type="url" id="linkDokumentasi" placeholder="https://drive.google.com/... atau link foto" required>
+                        <small class="form-hint">
+                            <i class="fas fa-info-circle"></i>
+                            Pastikan link dapat diakses oleh anggota (sharing permission: Anyone with the link)
+                        </small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Tambah Dokumentasi
+                        </button>
+                        <button type="button" id="resetFormBtn" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="dokumentasi-list-section">
+            <div class="list-header">
+                <h2 id="listTitle">Daftar Dokumentasi</h2>
+                <div class="list-controls">
+                    <select id="filterBulan" class="filter-select">
+                        <option value="all">Semua Bulan</option>
+                    </select>
+                    <select id="sortBy" class="filter-select">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="title">A-Z</option>
+                    </select>
+                </div>
+            </div>
+            <div class="stats-info">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="totalDokumen">0</span>
+                        <span class="stat-label">Total Dokumentasi</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="bulanIniCount">0</span>
+                        <span class="stat-label">Bulan Ini</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="lastUpdate">-</span>
+                        <span class="stat-label">Update Terakhir</span>
+                    </div>
+                </div>
+            </div>
+            <div id="dokumentasiGrid" class="dokumentasi-grid">
+            </div>
+        </div>
+    </div>
+    <div id="alertContainer" class="alert-container"></div>
+    <div id="submitModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="spinner"></div>
+                <p>Menyimpan dokumentasi...</p>
+            </div>
+        </div>
+    </div>
+    <div id="detailModal" class="modal" style="display: none;">
+        <div class="modal-content detail-modal">
+            <div class="modal-header">
+                <h3 id="detailJudul">Judul Dokumentasi</h3>
+                <button id="closeDetailBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-info">
+                    <div class="detail-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="detailTanggal">Tanggal</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-link"></i>
+                        <span id="detailTipe">Tipe Link</span>
+                    </div>
+                </div>
+                <div class="detail-description">
+                    <h4>Deskripsi:</h4>
+                    <p id="detailDeskripsi">Deskripsi dokumentasi...</p>
+                </div>
+                <div class="detail-actions">
+                    <a id="detailLink" href="#" target="_blank" class="btn-access">
+                        <i class="fas fa-external-link-alt"></i> Akses Dokumentasi
+                    </a>
+                </div>
+                <div id="adminActions" class="admin-actions" style="display: none;">
+                    <button id="deleteDokumentasiBtn" class="btn-danger">
+                        <i class="fas fa-trash"></i> Hapus Dokumentasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus dokumentasi ini?</p>
+                <div class="modal-actions">
+                    <button id="confirmDeleteBtn" class="btn-danger">Ya, Hapus</button>
+                    <button id="cancelDeleteBtn" class="btn-secondary">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="previewModal" class="modal preview-modal" style="display: none;">
+        <div class="modal-content preview-content">
+            <div class="modal-header">
+                <h3 id="previewTitle">Preview</h3>
+                <button id="closePreviewBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="previewContainer" class="preview-container">
+                </div>
+                <div class="preview-actions">
+                    <a id="openOriginalBtn" href="#" target="_blank" class="btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Buka Asli
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

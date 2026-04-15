@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Anggota Pramuka</title>
+    <link rel="stylesheet" href="style.css">
+    <body id="pendaftaranPage"></body>
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat...</p>
+    </div>
+
+    <div id="mainContainer" class="main-container" style="display: none;">
+
+        <header class="header">
+            <div class="header-content">
+                <h1 id="pageTitle">Pendaftaran Anggota Pramuka</h1>
+                <div class="header-actions">
+                    <span id="userInfo" class="user-info"></span>
+                    <button id="backBtn" class="btn btn-secondary">Kembali</button>
+                    <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div id="registrationForm" class="form-container" style="display: none;">
+                <div class="form-card">
+                    <h2>Form Pendaftaran Anggota Pramuka</h2>
+                    <form id="memberForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="namaLengkap">Nama Lengkap *</label>
+                                <input type="text" id="namaLengkap" name="namaLengkap" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="namaPanggilan">Nama Panggilan *</label>
+                                <input type="text" id="namaPanggilan" name="namaPanggilan" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jenisKelamin">Jenis Kelamin *</label>
+                                <select id="jenisKelamin" name="jenisKelamin" required>
+                                    <option value="">Pilih jenis kelamin</option>
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="kelas">Kelas *</label>
+                                <input type="text" id="kelas" name="kelas" placeholder="Contoh: 10 IPA 1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tempatLahir">Tempat Lahir *</label>
+                                <input type="text" id="tempatLahir" name="tempatLahir" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggalLahir">Tanggal Lahir *</label>
+                                <input type="date" id="tanggalLahir" name="tanggalLahir" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat">Alamat Lengkap *</label>
+                            <textarea id="alamat" name="alamat" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nomorHp">Nomor HP *</label>
+                                <input type="tel" id="nomorHp" name="nomorHp" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tingkatan">Tingkatan *</label>
+                                <select id="tingkatan" name="tingkatan" required>
+                                    <option value="">Pilih tingkatan</option>
+                                    <option value="Siaga">Siaga</option>
+                                    <option value="Penggalang">Penggalang</option>
+                                    <option value="Penegak">Penegak</option>
+                                    <option value="Pandega">Pandega</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hobi">Hobi dan Bakat</label>
+                            <textarea id="hobi" name="hobi" rows="3" placeholder="Ceritakan hobi dan bakat yang kamu miliki..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alasan">Alasan Masuk Pramuka *</label>
+                            <textarea id="alasan" name="alasan" rows="4" placeholder="Mengapa kamu ingin bergabung dengan pramuka?" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pesan">Pesan dan Kesan</label>
+                            <textarea id="pesan" name="pesan" rows="3" placeholder="Pesan dan kesan kamu tentang pramuka..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">
+                                <span class="btn-text">Daftarkan</span>
+                                <span class="btn-loading" style="display: none;">Mendaftar...</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="adminPanel" class="admin-container" style="display: none;">
+                <div class="admin-header">
+                    <h2>Daftar Anggota Pramuka</h2>
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalMembers">0</span>
+                            <span class="stat-label">Total Anggota</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div id="membersLoading" class="table-loading">
+                        <div class="spinner small"></div>
+                        <p>Memuat data anggota...</p>
+                    </div>
+
+                    <div id="noMembers" class="no-data" style="display: none;">
+                        <p>Belum ada anggota yang terdaftar</p>
+                    </div>
+
+                    <table id="membersTable" class="members-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lengkap</th>
+                                <th>Nama Panggilan</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Kelas</th>
+                                <th>Tingkatan</th>
+                                <th>Nomor HP</th>
+                                <th>Tanggal Daftar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="memberModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detail Anggota</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="memberDetails">
+            </div>
+        </div>
+    </div>
+    <div id="successMessage" class="message success" style="display: none;">
+        <span class="message-text"></span>
+    </div>
+    <div id="errorMessage" class="message error" style="display: none;">
+        <span class="message-text"></span>
+    </div>
+    <script type="module" src="pendaftaran.js"></script>
+</body>
+</html>

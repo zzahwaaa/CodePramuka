@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Kegiatan - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="kalender.js"></script>
+</head>
+<body class="kalender-page">
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat kalender kegiatan...</p>
+    </div>
+    <div id="mainContent" class="kalender-container" style="display: none;">
+        <header class="kalender-header">
+            <div class="header-content">
+                <div class="page-info">
+                    <button id="backBtn" class="back-btn" title="Kembali">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1><i class="fas fa-calendar-alt"></i> Kalender Kegiatan</h1>
+                        <p id="totalKegiatan">Loading...</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <span id="userRole" class="user-badge">Loading...</span>
+                </div>
+            </div>
+        </header>
+        <div id="adminPanel" class="admin-panel" style="display: none;">
+            <div class="kegiatan-form-section">
+                <h2>Tambah Kegiatan Baru</h2>
+                <form id="kegiatanForm" class="kegiatan-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="judulKegiatan">Judul Kegiatan: <span class="required">*</span></label>
+                            <input type="text" id="judulKegiatan" placeholder="Masukkan judul kegiatan" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalKegiatan">Tanggal Kegiatan: <span class="required">*</span></label>
+                            <input type="date" id="tanggalKegiatan" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="deskripsiKegiatan">Deskripsi Kegiatan: <span class="required">*</span></label>
+                        <textarea id="deskripsiKegiatan" placeholder="Masukkan deskripsi detail kegiatan..." required maxlength="500" rows="4"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Tambah Kegiatan
+                        </button>
+                        <button type="button" id="resetFormBtn" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="kegiatan-list-section">
+            <div class="list-header">
+                <h2 id="listTitle">Daftar Kegiatan</h2>
+                <div class="list-controls">
+                    <select id="filterBulan" class="filter-select">
+                        <option value="all">Semua Bulan</option>
+
+                    </select>
+                    <select id="filterStatus" class="filter-select">
+                        <option value="all">Semua Status</option>
+                        <option value="upcoming">Kegiatan Mendatang</option>
+                        <option value="today">Hari Ini</option>
+                        <option value="past">Kegiatan Lalu</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card upcoming">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="upcomingCount">0</span>
+                        <span class="stat-label">Kegiatan Mendatang</span>
+                    </div>
+                </div>
+                <div class="stat-card today">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="todayCount">0</span>
+                        <span class="stat-label">Hari Ini</span>
+                    </div>
+                </div>
+                <div class="stat-card total">
+                    <div class="stat-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="totalCount">0</span>
+                        <span class="stat-label">Total Kegiatan</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="kegiatanGrid" class="kegiatan-grid">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="alertContainer" class="alert-container"></div>
+
+    <div id="submitModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="spinner"></div>
+                <p>Menambahkan kegiatan...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailModal" class="modal" style="display: none;">
+        <div class="modal-content detail-modal">
+            <div class="modal-header">
+                <h3 id="detailJudul">Judul Kegiatan</h3>
+                <button id="closeDetailBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-info">
+                    <div class="detail-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="detailTanggal">Tanggal</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="detailStatus">Status</span>
+                    </div>
+                </div>
+                <div class="detail-description">
+                    <h4>Deskripsi:</h4>
+                    <p id="detailDeskripsi">Deskripsi kegiatan...</p>
+                </div>
+
+                <div id="adminActions" class="admin-actions" style="display: none;">
+                    <button id="deleteKegiatanBtn" class="btn-danger">
+                        <i class="fas fa-trash"></i> Hapus Kegiatan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus kegiatan ini?</p>
+                <div class="modal-actions">
+                    <button id="confirmDeleteBtn" class="btn-danger">Ya, Hapus</button>
+                    <button id="cancelDeleteBtn" class="btn-secondary">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

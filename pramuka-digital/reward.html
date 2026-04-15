@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="reward.js"></script>
+</head>
+<body class="reward-page">
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat data reward...</p>
+    </div>
+    <div id="mainContent" class="reward-container" style="display: none;">
+        <header class="reward-header">
+            <div class="header-content">
+                <div class="page-info">
+                    <button id="backBtn" class="back-btn" title="Kembali">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1><i class="fas fa-trophy"></i> Reward & Prestasi</h1>
+                        <p id="headerSubtitle">Loading...</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <span id="userRole" class="user-badge">Loading...</span>
+                </div>
+            </div>
+        </header>
+        <div id="adminPanel" class="admin-panel" style="display: none;">
+            <div class="auto-calculate-section">
+                <div class="calculate-header">
+                    <div class="header-info">
+                        <h2><i class="fas fa-calculator"></i> 
+                    </div>
+                    <button id="autoCalculateBtn" class="btn-primary">
+                        <i class="fas fa-sync-alt"></i> Hitung Poin Keaktifan
+                    </button>
+                </div>
+                <div class="calculate-info">
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="info-content">
+                            <strong>Aturan Perhitungan:</strong>
+                            <ul>
+                                <li>Kehadiran ≥ 90% = 20 poin</li>
+                                <li>Kehadiran 75-89% = 15 poin</li>
+                                <li>Kehadiran 60-74% = 10 poin</li>
+                                <li>Kehadiran 50-59% = 5 poin</li>
+                                <li>Kehadiran < 50% = 0 poin</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reward-form-section">
+                <h2>Tambah Reward Manual</h2>
+                <form id="rewardForm" class="reward-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="anggotaSelect">Anggota: <span class="required">*</span></label>
+                            <select id="anggotaSelect" required>
+                                <option value="">Pilih Anggota</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jenisReward">Jenis Reward: <span class="required">*</span></label>
+                            <select id="jenisReward" required>
+                                <option value="">Pilih Jenis</option>
+                                <option value="Juara Lomba">Juara Lomba</option>
+                                <option value="Prestasi Akademik">Prestasi Akademik</option>
+                                <option value="Prestasi Non-Akademik">Prestasi Non-Akademik</option>
+                                <option value="Partisipasi Kegiatan">Partisipasi Kegiatan</option>
+                                <option value="Kontribusi Khusus">Kontribusi Khusus</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="poinReward">Poin: <span class="required">*</span></label>
+                            <input type="number" id="poinReward" min="1" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalReward">Tanggal: <span class="required">*</span></label>
+                            <input type="date" id="tanggalReward" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="keteranganReward">Keterangan: <span class="required">*</span></label>
+                        <textarea id="keteranganReward" rows="3" placeholder="Deskripsi singkat tentang reward..." required maxlength="200"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Tambah Reward
+                        </button>
+                        <button type="button" id="resetFormBtn" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="reward-list-section">
+                <div class="list-header">
+                    <h2>Daftar Reward Semua Anggota</h2>
+                    <div class="list-controls">
+                        <select id="filterAnggota" class="filter-select">
+                            <option value="all">Semua Anggota</option>
+                        </select>
+                        <select id="filterJenis" class="filter-select">
+                            <option value="all">Semua Jenis</option>
+                            <option value="Poin Keaktifan">Poin Keaktifan</option>
+                            <option value="Juara Lomba">Juara Lomba</option>
+                            <option value="Prestasi Akademik">Prestasi Akademik</option>
+                            <option value="Prestasi Non-Akademik">Prestasi Non-Akademik</option>
+                            <option value="Partisipasi Kegiatan">Partisipasi Kegiatan</option>
+                            <option value="Kontribusi Khusus">Kontribusi Khusus</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="reward-table-container">
+                    <table id="rewardTable" class="reward-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nama Anggota</th>
+                                <th>Jenis Reward</th>
+                                <th>Poin</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rewardTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="top-performers-section">
+                <h2><i class="fas fa-medal"></i> Top Performers</h2>
+                <div id="topPerformersGrid" class="top-performers-grid">
+                </div>
+            </div>
+        </div>
+        <div id="anggotaPanel" class="anggota-panel" style="display: none;">
+            <div class="achievement-card">
+                <div class="achievement-header">
+                    <div class="trophy-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h2>Total Poin Prestasi</h2>
+                        <div class="total-poin" id="totalPoinAnggota">0</div>
+                        <p class="ranking" id="rankingAnggota">Ranking: -</p>
+                    </div>
+                </div>
+                <div class="achievement-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalRewardCount">0</div>
+                        <div class="stat-label">Total Reward</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="poinKeaktifan">0</div>
+                        <div class="stat-label">Poin Keaktifan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="poinPrestasi">0</div>
+                        <div class="stat-label">Poin Prestasi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="personal-rewards-section">
+                <h3><i class="fas fa-list"></i> Riwayat Reward Saya</h3>
+                <div id="personalRewardsList" class="personal-rewards-list">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="alertContainer" class="alert-container"></div>
+    <div id="submitModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="spinner"></div>
+                <p id="modalMessage">Memproses...</p>
+            </div>
+        </div>
+    </div>
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus reward ini?</p>
+                <div class="modal-actions">
+                    <button id="confirmDeleteBtn" class="btn-danger">Ya, Hapus</button>
+                    <button id="cancelDeleteBtn" class="btn-secondary">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

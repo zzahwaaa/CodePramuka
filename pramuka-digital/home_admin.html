@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Pramuka Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase v9 SDK -->
+    <script type="module" src="home_admin.js"></script>
+</head>
+<body class="home-page">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat dashboard admin...</p>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainContent" class="home-container" style="display: none;">
+        <!-- Header -->
+        <header class="home-header admin-header">
+            <div class="header-content">
+                <div class="user-info">
+                    <h1>Pramuka Digital</h1>
+                    <p id="welcomeMessage">Selamat datang, Administrator!</p>
+                    <span id="userRole" class="user-badge role-admin">Administrator</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn" title="Keluar">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Admin Menu Section -->
+        <main class="menu-section">
+            <h2>Menu Kelola Data</h2>
+            <div class="admin-menu-grid" id="adminMenuGrid">
+
+                <!-- Kelola Pendaftaran -->
+                <div class="admin-menu-card" data-page="kelola-pendaftaran"
+                onclick="window.location.href='pendaftaran.html'">
+                    <div class="admin-menu-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Pendaftaran</h3>
+                    <div class="card-actions">
+                        <small><i class="fas fa-cog"></i> Management</small>
+                    </div>
+                </div>
+
+                <!-- Kelola Absensi -->
+                <div class="admin-menu-card" data-page="kelola-absensi"
+                onclick="window.location.href='absensi.html'">
+                    <div class="admin-menu-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Absensi</h3>
+                    <div class="card-actions">
+                        <small><i class="fas fa-chart-line"></i> Analytics</small>
+                    </div>
+                </div>
+
+                <!-- Kelola Kas -->
+                <div class="admin-menu-card" data-page="kelola-kas"
+                onclick="window.location.href='kas.html'">
+                    <div class="admin-menu-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Kas</h3>
+                    <div class="card-actions">
+                        <small><i class="fas fa-wallet"></i> Finance</small>
+                    </div>
+                </div>
+
+                <!-- Kelola Kalender -->
+                <div class="admin-menu-card" data-page="kelola-kalender"
+                onclick="window.location.href='kalender.html'">
+                    <div class="admin-menu-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Kalender</h3>
+                    <div class="card-actions">
+                        <small><i class="fas fa-tasks"></i> Scheduling</small>
+                    </div>
+                </div>
+
+                <!-- Kelola Dokumentasi -->
+                <div class="admin-menu-card" data-page="kelola-dokumentasi"
+                onclick="window.location.href='dokumentasi.html'">
+                    <div class="admin-menu-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Dokumentasi</h3>
+                    <div class="card-actions">
+                        <small><i class="fas fa-cloud-upload-alt"></i> Media</small>
+                    </div>
+                </div>
+
+                <!-- Kelola Reward -->
+                <div class="admin-menu-card" data-page="kelola-reward"
+                onclick="window.location.href='reward.html'">
+                    <div class="admin-menu-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Reward</h3>
+                    <div class="card-actions">
+                        <small><i class="fas fa-medal"></i> Achievement</small>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="home-footer">
+            <p>&copy; 2025 Pramuka Digital - Admin Dashboard.izzalwaa👸</p>
+        </footer>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="alert-container"></div>
+</body>
+</html>
